@@ -1,7 +1,6 @@
 import json
 
 from django.core.files import File
-
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
@@ -21,13 +20,15 @@ class SingleRequestSerializer(serializers.Serializer):
     data = serializers.SerializerMethodField()
     files = serializers.SerializerMethodField()
 
+    error_messages = {'missing_slash': 'Url should start with /'}
+
     def validate_headers(self, value):
         if isinstance(value, dict):
             return value
 
     def validate_relative_url(self, value):
         if not value.startswith('/'):
-            raise self.fail('Url should start with /')
+            raise self.fail('missing_slash')
 
         return value
 
